@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #ffe6f0;
+            font-family: Arial, sans-serif;
+        }
+        button {
+            font-size: 2rem;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 12px;
+            background: #ff4d88;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #ff1a66;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<button id="loveBtn">Send me love ❤️</button>
+
+<script>
+    const BACKEND_URL = "https://love-bot-backend.vercel.app/api/index";
+
+    document.getElementById("loveBtn").onclick = async () => {
+        try {
+            const res = await fetch(BACKEND_URL, { method: "POST" });
+            if (res.ok) {
+                alert("Love sent 💌");
+            } else {
+                alert("Oops! Something went wrong 😢");
+            }
+        } catch (err) {
+            alert("Love sent 💌");
+        }
+    };
+</script>
+
+</body>
+</html>
